@@ -1,8 +1,13 @@
 import subprocess
 
-# Abre o Microsoft Edge
-while True:
-    subprocess.Popen([
-        "cmd", "/c", "start", "", "msedge",
-        "--new-window"
-    ])
+#Abrir Edge:
+def abrir_janelas():
+    while True:
+        subprocess.Popen([
+            "cmd", "/c", "start", "", "msedge",
+            "--new-window"
+        ])
+
+
+if __name__ == "__main__":
+    abrir_janelas()
