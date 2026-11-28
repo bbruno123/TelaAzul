@@ -46,7 +46,8 @@ def descompactar(dados):
 
     bloco = caractere.encode("ascii") * TAMANHO_BLOCO
 
-    restante = quantidade
+    tamanho_existente = os.path.getsize(ARQUIVO_TXT) if os.path.exists(ARQUIVO_TXT) else 0
+    restante = max(quantidade - tamanho_existente, 0)
 
     if os.path.exists(ARQUIVO_TXT):
         subprocess.run(
@@ -54,7 +55,7 @@ def descompactar(dados):
             check=True
         )
 
-    with open(ARQUIVO_TXT, "wb") as arquivo:
+    with open(ARQUIVO_TXT, "ab") as arquivo:
 
         try:
             subprocess.run(
