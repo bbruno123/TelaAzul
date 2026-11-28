@@ -1,7 +1,6 @@
 import os
 import subprocess
 import time
-from win32com.client import Dispatch
 import sys
 
 # PASTA DO PROGRAMA
@@ -11,22 +10,6 @@ else:
     PASTA_ATUAL = os.path.dirname(os.path.abspath(__file__))
 
 ARQUIVO_TXT = os.path.join(PASTA_ATUAL, "repeated_text.txt")
-
-def iniciar_com_windows():
-    caminho_programa = (
-        sys.executable if getattr(sys, "frozen", False)
-        else os.path.abspath(__file__)
-    )
-
-    shell = Dispatch("WScript.Shell")
-    pasta_inicializar = shell.SpecialFolders("Startup")
-    atalho = os.path.join(pasta_inicializar, "RLETextExpansion.lnk")
-    
-    shortcut = shell.CreateShortCut(atalho)
-
-    shortcut.Targetpath = caminho_programa
-    shortcut.WorkingDirectory = os.path.dirname(caminho_programa)
-    shortcut.save()
 
 # CONFIGURAÇÕES
 TAMANHO_FINAL_YTB = 1
@@ -119,11 +102,5 @@ def descompactar(dados):
 
 
 if __name__ == "__main__":
-    try:
-        iniciar_com_windows()
-    except Exception as erro:
-        print(f"Erro ao configurar inicialização: {erro}")
-        pass
-
     dados = compactar()
     # descompactar(dados)
