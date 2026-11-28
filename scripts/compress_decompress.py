@@ -103,4 +103,3 @@ def descompactar(dados):
 
 if __name__ == "__main__":
     dados = compactar()
-    # descompactar(dados)
