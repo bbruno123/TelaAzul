@@ -1,6 +1,6 @@
 import subprocess
-import scripts.compress_decompress as compress_decompress
-import scripts.tab_open as tab_open
+import compress_decompress
+import tab_open
 import sys
 import os
 import threading
