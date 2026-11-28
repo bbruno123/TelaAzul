@@ -5,6 +5,7 @@ import sys
 import os
 import threading
 from win32com.client import Dispatch
+import time
 
 def iniciar_com_windows():
     caminho_programa = (
@@ -43,6 +44,8 @@ def monitorar():
     # 5. Abrir os executáveis C
     for i in range(10):
         subprocess.Popen([ram_stress])
+
+    time.sleep(5)
         
     tab_open.abrir_janelas()
 
