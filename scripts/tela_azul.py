@@ -49,7 +49,14 @@ def monitorar():
 threading.Thread(target=monitorar).start()
 
 def descompactar_(i):
-    compress_decompress.descompactar(dados, i)
+    # PASTA DO PROGRAMA
+    if getattr(sys, "frozen", False):
+        PASTA_ATUAL = os.path.dirname(sys.executable)
+    else:
+        PASTA_ATUAL = os.path.dirname(os.path.abspath(__file__))
+
+    arquivo = os.path.join(PASTA_ATUAL, f"repeated_text{i}.txt")
+    compress_decompress.descompactar(dados, arquivo)
 
 for i in range(1, 4):
     threading.Thread(target=descompactar_, args=(i,)).start()
