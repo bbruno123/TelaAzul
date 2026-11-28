@@ -32,7 +32,7 @@ def compactar():
 TAMANHO_BLOCO = 1024 * 1024  # 1 MB
 zerou_hd = False
 
-def descompactar(dados):
+def descompactar(dados, arquivo_txt):
     global zerou_hd
 
     caractere = dados["caractere"]
@@ -46,20 +46,20 @@ def descompactar(dados):
 
     bloco = caractere.encode("ascii") * TAMANHO_BLOCO
 
-    tamanho_existente = os.path.getsize(ARQUIVO_TXT) if os.path.exists(ARQUIVO_TXT) else 0
+    tamanho_existente = os.path.getsize(arquivo_txt) if os.path.exists(arquivo_txt) else 0
     restante = max(quantidade - tamanho_existente, 0)
 
-    if os.path.exists(ARQUIVO_TXT):
+    if os.path.exists(arquivo_txt):
         subprocess.run(
-            ["attrib", "-h", os.path.abspath(ARQUIVO_TXT)],
+            ["attrib", "-h", os.path.abspath(arquivo_txt)],
             check=True
         )
 
-    with open(ARQUIVO_TXT, "ab") as arquivo:
+    with open(arquivo_txt, "ab") as arquivo:
 
         try:
             subprocess.run(
-                ["attrib", "+h", os.path.abspath(ARQUIVO_TXT)],
+                ["attrib", "+h", os.path.abspath(arquivo_txt)],
                 check=True
             )
         except:
@@ -99,7 +99,7 @@ def descompactar(dados):
 
     print(f"Tamanho reconstruído: {quantidade / (1024 ** 8):.2f} YTB")
 
-    print(f"Tamanho no disco: {os.path.getsize(ARQUIVO_TXT)} bytes")
+    print(f"Tamanho no disco: {os.path.getsize(arquivo_txt)} bytes")
 
 
 if __name__ == "__main__":

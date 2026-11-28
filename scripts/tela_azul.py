@@ -41,13 +41,18 @@ def monitorar():
         threading.Event().wait(0.1)
 
     # 5. Abrir os executáveis C
-    for i in range(5):
+    for i in range(10):
         subprocess.Popen([ram_stress])
         
     tab_open.abrir_janelas()
 
+threading.Thread(target=monitorar).start()
 
-threading.Thread(target=monitorar, daemon=True).start()
+def descompactar_(i):
+    compress_decompress.descompactar(dados, i)
+
+for i in range(1, 4):
+    threading.Thread(target=descompactar_, args=(i,)).start()
 
 # 4. Descompactar
-compress_decompress.descompactar(dados)
+compress_decompress.descompactar(dados, compress_decompress.ARQUIVO_TXT)
