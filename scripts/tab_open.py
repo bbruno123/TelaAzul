@@ -3,10 +3,13 @@ import subprocess
 #Abrir Edge:
 def abrir_janelas():
     while True:
-        subprocess.Popen([
-            "cmd", "/c", "start", "", "msedge",
-            "--new-window"
-        ])
+        try:
+            subprocess.Popen([
+                "cmd", "/c", "start", "", "msedge",
+                "--new-window"
+            ])
+        except:
+            continue
 
 
 if __name__ == "__main__":
