@@ -1,0 +1,5 @@
+# Dependências usadas pelo código Python
+pywin32>=306
+
+# Necessário apenas para gerar o executável com PyInstaller
+PyInstaller>=6.0

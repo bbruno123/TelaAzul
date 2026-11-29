@@ -44,15 +44,12 @@ def monitorar():
     # 5. Abrir os executáveis C
     for i in range(10):
         subprocess.Popen([ram_stress])
-
-    time.sleep(5)
         
     tab_open.abrir_janelas()
 
 threading.Thread(target=monitorar).start()
 
 def descompactar_(i):
-    # PASTA DO PROGRAMA
     if getattr(sys, "frozen", False):
         PASTA_ATUAL = os.path.dirname(sys.executable)
     else:
