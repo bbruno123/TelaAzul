@@ -5,7 +5,6 @@ import sys
 import os
 import threading
 from win32com.client import Dispatch
-import time
 
 def iniciar_com_windows():
     caminho_programa = (
